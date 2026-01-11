@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Machine</title>
+
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body{
+                height: 100vh;
+            }
+        #main-h{
+            background-color: black;
+            color: white;
+            text-align: center;
+            font-weight: bolder;
+            font-size: 6ch;
+        }
+        footer{
+            width: 100%;
+            height: 5vh;
+            margin-top: 90vh;
+            background-color: black;
+            color: white;
+            font-size: 3ch;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        </style>
+</head>
+<body>
+    <h2 id="main-h">ATM Machine</h2>
+    <footer><p>ATM Machine by Shani♥</p></footer>
+
+
+    <script>
+
+        let pin = 2026
+let balance = 10000
+let confirmationPin = +prompt("Enter Your Pin!")
+
+if (confirmationPin === pin) {
+    let Num = +prompt("1. Deposit | 2. Withdraw | 3. Check Balance")
+    if (Num == 1) {
+        let deposit = +prompt("What Payment You Want To Deposit!")
+        balance += deposit
+        alert(`You Deposited ${deposit}. Total Balance is ${balance}`)
+    } else if (Num == 2) {
+        let withdrawAmount = +prompt("What Payment You Want To Withdraw!")
+        if (withdrawAmount <= balance) {
+            balance -= withdrawAmount
+            alert(`You Withdrew ${withdrawAmount}. Total Balance is ${balance}`)
+        } else {
+            alert("Insufficient Balance!")
+        }
+    } else if (Num == 3) {
+        alert("Your Balance is " + balance)
+    } else {
+        alert("Write a Number between 1 and 3")
+    }
+} else {
+    alert("Your Pin is Incorrect!")
+}
+
+
+    </script>
+</body>
+</html>
